@@ -1,6 +1,7 @@
 package com.example.proyectomoviles
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -9,6 +10,9 @@ import com.example.proyectomoviles.model.Contacto
 import com.example.proyectomoviles.repositories.ContactoRepository
 import com.example.proyectomoviles.viewmodel.ContactoViewModel
 import kotlinx.coroutines.launch
+import androidx.appcompat.app.AlertDialog
+import android.widget.EditText
+
 
 class MainActivity : AppCompatActivity() {
 
@@ -25,6 +29,10 @@ class MainActivity : AppCompatActivity() {
         viewModel = ContactoViewModel(repository)
         viewModel.cargarContactos()
 
+        binding.ettNombre.text?.clear()
+        binding.ettTelefono.text?.clear()
+        binding.ettCorreo.text?.clear()
+
         binding.btnInsertar.setOnClickListener {
             val nombre = binding.ettNombre.text.toString()
             val telefono = binding.ettTelefono.text.toString()
@@ -35,8 +43,36 @@ class MainActivity : AppCompatActivity() {
                 lifecycleScope.launch {
                     repository.addContacto(contacto)
                     viewModel.cargarContactos()
+
+                    binding.ettNombre.text?.clear()
+                    binding.ettTelefono.text?.clear()
+                    binding.ettCorreo.text?.clear()
                 }
+            } else {
+                Toast.makeText( this, "Completa todos los campos", Toast.LENGTH_SHORT).show()
             }
+        }
+
+        binding.btnEliminar.setOnClickListener {
+            val input = EditText(this)
+            input.hint = "Ingrese ID del contacto"
+
+            AlertDialog.Builder(this)
+                .setTitle("Eliminar Contacto")
+                .setMessage("Escriba el ID que desea eliminar")
+                .setView(input)
+                .setPositiveButton("Eliminar") { _, _ ->
+                    val id = input.text.toString().toIntOrNull()
+
+                    if (id != null) {
+                        viewModel.eliminarContacto(id)
+                        Toast.makeText(this, "Contacto eliminado", Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(this, "ID invalido", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                .setNegativeButton("Cancelar", null)
+                .show()
         }
 
         lifecycleScope.launch {
@@ -47,7 +83,16 @@ class MainActivity : AppCompatActivity() {
                     } else {
                         val stringBuilder = StringBuilder()
                         lista.forEach { contacto ->
-                            stringBuilder.append("ID: ${contacto.id} | Nombre: ${contacto.nombre} | Tel: ${contacto.telefono} | Correo: ${contacto.correo}\n")
+                            stringBuilder.append(
+                                """ 
+                                _______________________________    
+                                ID: ${contacto.id}
+                                Nombre: ${contacto.nombre}
+                                Telefono: ${contacto.telefono}
+                                Correo: ${contacto.correo} 
+                                ________________________________
+                                 
+                                """.trimIndent())
                         }
                         binding.tvwLista.text = stringBuilder.toString()
                     }

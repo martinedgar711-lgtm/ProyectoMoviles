@@ -6,33 +6,61 @@
     android:layout_height="match_parent"
     android:padding="16dp">
 
+    <TextView
+        android:id="@+id/tvwTitulo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Agenda de Contactos"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginTop="20dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Guarda tus contactos aqui"
+        android:textSize="14sp"
+        android:gravity="center" />
+
     <EditText
         android:id="@+id/ettNombre"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Nombre"
-        android:inputType="textPersonName" />
+        android:inputType="textPersonName"
+        android:layout_marginTop="16dp"/>
 
     <EditText
         android:id="@+id/ettTelefono"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Telefono"
-        android:inputType="phone" />
+        android:inputType="phone"
+        android:layout_marginTop="16dp"/>
 
     <EditText
         android:id="@+id/ettCorreo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Correo"
-        android:inputType="textEmailAddress" />
+        android:inputType="textEmailAddress"
+        android:layout_marginTop="16dp"/>
 
     <Button
         android:id="@+id/btnInsertar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Registrar"
+        android:text="Guardar Contacto"
         android:layout_gravity="center" />
+
+    <Button
+        android:id="@+id/btnEliminar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Eliminar Contacto"
+        android:layout_gravity="center"
+        android:layout_marginTop="10dp"/>
 
     <TextView
         android:id="@+id/tvwLista"

@@ -18,4 +18,11 @@ class ContactoViewModel(
             _contactos.value = repository.getAllContactos()
         }
     }
+
+    fun eliminarContacto(id: Int) {
+        viewModelScope.launch {
+            repository.deleteContacto(id)
+            cargarContactos()
+        }
+    }
 }

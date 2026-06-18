@@ -9,4 +9,7 @@ import com.example.proyectomoviles.model.Contacto
     @Insert suspend fun insertContacto(contacto: Contacto)
     @Query("SELECT * FROM contactos_table")
     suspend fun obtenerContactos(): List<Contacto>
+
+    @Query("DELETE FROM contactos_table WHERE id = :id")
+    suspend fun eliminarContacto(id: Int)
 }
